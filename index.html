@@ -1,48 +1,94 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Sparkling Beachview (concept)</title>
+<meta name="robots" content="noindex"><title>Preview</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#f6f4ef;color:#17201e;line-height:1.55;padding-bottom:76px}
-.note{background:#ffe08a;padding:8px 16px;font-size:13px;text-align:center}
-.hero{position:relative;min-height:72svh;display:flex;align-items:flex-end;background:radial-gradient(circle at 80% 15%,#ffffff40,transparent 45%),#0b3a5b;color:#fff;overflow:hidden}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,sans-serif;background:#111513;color:#f4f1ea;line-height:1.5;padding-bottom:76px}
+[hidden]{display:none!important}
+.note{background:#ffe08a;color:#222;padding:8px 16px;font-size:13px;text-align:center}
+.hero{position:relative;min-height:70svh;display:flex;align-items:flex-end;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero div{position:relative;width:100%;padding:60px 16px 24px;background:linear-gradient(transparent,#000b)}
-h1{font-size:clamp(2rem,9vw,4rem);line-height:1.05}
-section{max-width:900px;margin:auto;padding:36px 16px 0}
-h2{margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.box{background:#fff;border-radius:12px;padding:14px}
-figure[hidden]{display:none}
-figure{position:relative;aspect-ratio:4/3;background:#dcd8ce;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-figcaption{padding:12px;font-size:14px}
-.tour{width:100%;border-radius:12px;margin-top:12px;background:#000}
+.hero div{position:relative;width:100%;padding:70px 16px 24px;background:linear-gradient(transparent,#000d)}
+h1{font-size:clamp(2.2rem,10vw,4.5rem);line-height:1.05}
+nav.top{position:sticky;top:0;z-index:2;display:flex;gap:18px;overflow-x:auto;padding:12px 16px;background:#111513;white-space:nowrap}
+a{color:inherit}nav.top a{text-decoration:none;font-weight:600}
+section{max-width:900px;margin:auto;padding:34px 16px 0;scroll-margin-top:40px}
+h2{margin-bottom:14px;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:#1d2421;border-radius:14px;overflow:hidden}
+.card p,.card h3{padding:0 12px}.card h3{padding-top:10px;font-size:1rem}.card p:last-child{padding-bottom:12px}
+.pic{aspect-ratio:4/3;background:linear-gradient(135deg,#2b3531,#1d2421);display:flex;align-items:center;justify-content:center;position:relative;color:#9aa8a1;font-size:13px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.price{color:var(--c);font-weight:700}
+.ev{background:#1d2421;border-left:4px solid var(--c);border-radius:10px;padding:12px;margin-bottom:10px}
+video.clip{width:100%;border-radius:14px;background:#000}
 form{display:grid;gap:10px}
-input,select,button,.bar a{font:inherit;padding:13px;border-radius:10px;border:1px solid #999;width:100%;background:#fff}
-button,.bar a{background:#0b3a5b;color:#fff;border:0;font-weight:700;text-align:center;text-decoration:none}
-a{color:inherit}
-.bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 16px;background:#fff;box-shadow:0 -2px 8px #0002}
-footer{padding:32px 16px;text-align:center;font-size:13px}
+input,select,button,.bar a{font:inherit;padding:13px;border-radius:10px;border:1px solid #55635d;width:100%;background:#1d2421;color:#f4f1ea;color-scheme:dark}
+button,.bar a{background:var(--c);color:#111;border:0;font-weight:700;text-align:center;text-decoration:none}
+.bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 16px;background:#111513}
+footer{padding:32px 16px;text-align:center;font-size:13px;color:#9aa8a1}
 </style></head><body>
-<p class="note">Concept preview by Joseph. Not the official website. Details and photos to be confirmed.</p>
-<header class="hero"><video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline></video>
-<div><h1>Sparkling Beachview</h1><p>Carwash, bar and restaurant.</p></div></header>
+<p class="note">Concept preview by Joseph, not the official website. Items marked "Example" are placeholders for your real details.</p>
+<header class="hero"><video id="heroV" autoplay muted loop playsinline></video><div><h1 id="name"></h1><p id="line"></p></div></header>
+<nav class="top" id="nav"></nav>
 <main>
-<section><h2>While you are here</h2><div class="grid"><div class="box"><h3>Carwash</h3><p>Pick a day and time for your wash.</p></div><div class="box"><h3>Restaurant</h3><p>Reserve a table before you arrive.</p></div><div class="box"><h3>Bar</h3><p>For adults 18 and over.</p></div></div></section>
-<section><h2>See the place</h2><p class="box" id="soon">Photos and video of the real place will appear here.</p><div class="grid"><figure hidden><img src="media/1.jpg" alt="the entrance" onload="this.parentNode.hidden=false;soon.hidden=true"></figure><figure hidden><img src="media/2.jpg" alt="the carwash at work" onload="this.parentNode.hidden=false;soon.hidden=true"></figure><figure hidden><img src="media/3.jpg" alt="a popular dish" onload="this.parentNode.hidden=false;soon.hidden=true"></figure><figure hidden><img src="media/4.jpg" alt="seating area" onload="this.parentNode.hidden=false;soon.hidden=true"></figure><figure hidden><img src="media/5.jpg" alt="the bar" onload="this.parentNode.hidden=false;soon.hidden=true"></figure><figure hidden><img src="media/6.jpg" alt="parking" onload="this.parentNode.hidden=false;soon.hidden=true"></figure></div>
-<video class="tour" src="media/tour.mp4" controls preload="metadata" playsinline onerror="this.remove()"></video></section>
-<section id="ask"><h2>Book a table or a wash</h2><form id="f"><label>Name<input name="Name" type="text" required></label><label>I want<select name="I want"><option>A table</option><option>A carwash</option><option>To host an event</option></select></label><label>Day<input name="Day" type="date"></label><label>Time<input name="Time" type="time"></label><button>Send on WhatsApp</button></form><p class="box" id="out" hidden style="white-space:pre-line;margin-top:12px"></p></section>
-<section><h2>Find us</h2><p>Your exact location and opening hours go here.</p><p><a href="https://www.google.com/maps/search/?api=1&query=Sparkling%20Beachview%20Githurai%2044">Open in Google Maps</a></p></section>
+<section id="items"><h2 id="itemsH"></h2><div id="groups"></div></section>
+<section id="events"><h2 id="eventsH"></h2><div id="evs"></div></section>
+<section id="life"><h2 id="lifeH"></h2><div class="grid" id="photos"></div><div id="videos"></div></section>
+<section id="book"><h2 id="bookH"></h2><form id="f"></form><p class="ev" id="out" hidden style="white-space:pre-line;margin-top:12px"></p></section>
+<section id="find"><h2>Find us</h2><p id="where"></p><p><a id="map">Open in Google Maps</a></p></section>
 </main>
-<footer>Alcohol is not sold to persons under 18.</footer>
-<nav class="bar"><a href="#ask">Book</a></nav>
+<footer id="foot"></footer>
+<div class="bar" id="bar"></div>
+<script src="content.js"></script>
 <script>
-const WA = "";
-document.getElementById("f").onsubmit = e => {
+const $ = id => document.getElementById(id), S = SITE;
+const el = (tag, text, cls) => { const e = document.createElement(tag); if(text) e.textContent = text; if(cls) e.className = cls; return e; };
+const pic = (file, alt) => { const d = el("div","Photo","pic"), i = el("img"); i.alt = alt; i.onerror = () => i.remove(); i.src = "media/" + file; d.append(i); return d; };
+document.title = S.name + " (concept)";
+document.body.style.setProperty("--c", S.colour);
+for(const k of ["name","line","itemsH","eventsH","lifeH","bookH","where","foot"]) $(k).textContent = S[k];
+$("heroV").poster = "media/hero.jpg"; $("heroV").src = "media/hero.mp4";
+for(const [id, label] of [["items",S.itemsH],["events",S.eventsH],["life","Photos and video"],["book","Book"],["find","Find us"]]){
+  const a = el("a", label); a.href = "#" + id; $("nav").append(a);
+}
+for(const [group, list] of Object.entries(S.items)){
+  const g = el("div",null,"grid");
+  for(const [title, price, info, file] of list){
+    const c = el("article",null,"card");
+    c.append(pic(file,title), el("h3",title), el("p",price,"price"), el("p",info));
+    g.append(c);
+  }
+  const h = el("h3",group); h.style.margin = "16px 0 8px";
+  $("groups").append(h, g);
+}
+for(const [title, when, info] of S.events){
+  const d = el("div",null,"ev"); d.append(el("h3",title), el("p",when,"price"), el("p",info)); $("evs").append(d);
+}
+for(const [file, label] of S.photos){
+  const c = el("figure",null,"card"); c.append(pic(file,label), el("p",label)); $("photos").append(c);
+}
+for(const [file, label] of S.videos){
+  const wrap = el("div"), v = el("video",null,"clip"), t = el("p",label), soon = el("p",label + ": video goes here","ev");
+  v.controls = true; v.preload = "metadata"; v.playsInline = true; v.hidden = t.hidden = true;
+  v.onloadedmetadata = () => { v.hidden = t.hidden = false; soon.hidden = true; };
+  v.src = "media/" + file; wrap.style.marginTop = "12px"; wrap.append(v,t,soon); $("videos").append(wrap);
+}
+for(const [label, type, options] of S.form){
+  const l = el("label",label), i = el(options ? "select" : "input");
+  i.name = label;
+  if(options) options.forEach(o => i.append(el("option",o))); else { i.type = type; i.required = label === "Name"; }
+  l.append(i); $("f").append(l);
+}
+$("f").append(el("button","Send on WhatsApp"));
+$("f").onsubmit = e => {
   e.preventDefault();
-  const lines = [...new FormData(e.target)].filter(x => x[1]).map(x => x[0] + ": " + x[1]);
-  if(!WA){ const o = document.getElementById("out"); o.hidden = false; o.textContent = "Preview: this is the message your WhatsApp would receive.\n\n" + lines.join("\n"); return; }
-  location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hello, I saw your website.\n" + lines.join("\n"));
+  const msg = [...new FormData(e.target)].filter(x => x[1]).map(x => x[0] + ": " + x[1]).join("\n");
+  if(S.whatsapp) location.href = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent("Hello, I saw your website.\n" + msg);
+  else { $("out").hidden = false; $("out").textContent = "Preview: your WhatsApp would receive this.\n\n" + msg; }
 };
+$("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.map);
+if(S.whatsapp){ const a = el("a","Call"); a.href = "tel:+" + S.whatsapp; $("bar").append(a); }
+const b = el("a","Book now"); b.href = "#book"; $("bar").append(b);
 </script></body></html>

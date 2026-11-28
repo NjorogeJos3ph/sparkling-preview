@@ -1,3 +1,7 @@
-1.jpg to 6.jpg (landscape, under 300KB each)
-hero.jpg and hero.mp4 (short, silent, under 4MB)
-tour.mp4 (optional walk-through, under 15MB)
+Names must match content.js exactly (small letters).
+Top of page: hero.mp4 (short, silent) and hero.jpg
+Events: event1.jpg event2.jpg event3.jpg
+Menu: food1-3.jpg drink1-3.jpg wash1-3.jpg
+Vibe: vibe1.mp4 vibe2.mp4 vibe3.mp4 (upright, 15 seconds)
+Gallery: 1.jpg to 6.jpg
+Keep photos under 300KB and videos under 8MB.
